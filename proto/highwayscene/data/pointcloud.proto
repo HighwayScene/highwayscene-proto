@@ -1,0 +1,13 @@
+syntax = "proto3";
+package highwayscene.data;
+
+message PointCloud {
+  bytes    cartesian           = 1;
+  bytes    intensity           = 2;
+  bytes    ambient             = 3;
+  bytes    velocity            = 4;
+  bytes    reflectivity        = 5; // Reflectivity = Intensity * r²
+  bytes    timestamp_offset    = 6; // Offset to Scan Timestamp in ns
+  bytes    channel_id          = 7;
+  bytes    horizontal_id       = 8;
+}

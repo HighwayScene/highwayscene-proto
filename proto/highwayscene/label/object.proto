@@ -1,0 +1,41 @@
+syntax = "proto3";
+package highwayscene.label;
+
+import "highwayscene/data/pointcloud.proto";
+
+message Position {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+message Dimensions {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+message Orientation {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+  float w = 4;
+}
+
+message Velocity {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+message ObjectBBox {
+  uint32               id           = 1;
+  uint64               timestamp_ns = 2;
+  Position             position     = 3;
+  Dimensions           dimension    = 4;
+  Orientation          orientation  = 5;
+  Velocity             velocity     = 6;
+  highwayscene.data.PointCloud  pointcloud   = 7;
+  string               obj_class    = 8;
+  float                obj_class_score = 9;
+}

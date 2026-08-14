@@ -1,0 +1,35 @@
+syntax = "proto3";
+package highwayscene.sensors;
+
+import "highwayscene/common/calibration.proto";
+import "highwayscene/label/object.proto";
+import "highwayscene/data/pointcloud.proto";
+
+// Identifies the LiDAR sensor that produced a scan.
+enum LaserName {
+  UNKNOWN_NAME     = 0;
+  WIM_HOR          = 1;
+  ANPR_HOR         = 2;
+  AMPEL_HOR        = 3;
+  WIM_VER          = 4;
+  ANPR_VER         = 5;
+  AMPEL_VER        = 6;
+  CLASS_QB2        = 7;
+  CLASS_OS0        = 8;
+  CLASS_AERIES_II  = 9;
+}
+
+// Data captured by one LiDAR sensor for a single sweep.
+message LidarScan {
+  LaserName                      laser_name        = 1;
+  uint64                         scan_timestamp_ns = 2;
+
+  // Encoded point-cloud channels.
+  highwayscene.data.PointCloud                     pointcloud        = 3;
+
+  // Sensor calibration metadata.
+  highwayscene.common.SensorCalibration   calibration       = 4;
+
+  // Optional objects associated with this scan.
+  repeated highwayscene.label.ObjectBBox object_list = 5;
+}

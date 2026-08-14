@@ -1,0 +1,21 @@
+syntax = "proto3";
+package highwayscene.sensors;
+
+
+// Camera-specific metadata.
+message CameraCalibration {
+  string sensor_name = 1;
+  // Intrinsic matrix in row-major order, when available.
+  repeated double intrinsic = 2;
+}
+
+// A single camera image.
+message CameraFrame {
+  string sensor_name           = 1;
+  uint64 frame_timestamp_ns    = 2;  // Timestamp used for sensor synchronization.
+  uint32 width                 = 3;
+  uint32 height                = 4;
+  string encoding              = 5;  // "jpeg", "png", "raw_bgr", ...
+  bytes image_data             = 6;
+  CameraCalibration calibration = 7;
+}

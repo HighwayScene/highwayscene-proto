@@ -1,0 +1,11 @@
+syntax = "proto3";
+package highwayscene.frame;
+
+import "highwayscene/sensors/lidar.proto";
+
+// Groups synchronized sensor scans into one dataset frame.
+message Frame {
+  uint64                    frame_timestamp_ns = 1;
+  repeated highwayscene.sensors.LidarScan lidars        = 2;
+  uint32                    frame_id           = 3;
+}

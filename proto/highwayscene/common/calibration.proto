@@ -1,0 +1,21 @@
+syntax = "proto3";
+package highwayscene.common;
+
+message SensorCalibration {
+  string sensor_name            = 1;
+  repeated float extrinsic      = 2;
+
+  float vertical_fov           = 3;
+  float horizontal_fov         = 4;
+
+  uint32 vertical_scanlines = 5;
+  uint32 horizontal_scanlines = 6;
+
+  float horizontal_angle_spacing = 7;
+
+  repeated float beam_altitude_angles = 8;
+  repeated float beam_azimuth_angles  = 9;
+
+  string frame_mode             = 10;
+  string scan_pattern           = 11;
+}
