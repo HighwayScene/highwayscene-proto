@@ -6,9 +6,9 @@ multi-sensor static roadside LiDAR dataset. It provides generated message
 classes, memory-efficient record iteration, random frame access, and typed
 NumPy views of point-cloud channels.
 
-HighwayScene accompanies the paper **“Beam-Wise Statistical Background
-Subtraction for Static Roadside LiDAR: A Cross-Sensor Benchmark Study.”** See
-the [project page](https://highwayscene.github.io/) for the paper, code,
+HighwayScene accompanies the paper [**“Beam-Wise Statistical Background
+Subtraction for Static Roadside LiDAR: A Cross-Sensor Benchmark Study.”**](https://arxiv.org/abs/2608.14868)
+See the [project page](https://highwayscene.github.io/) for the paper, code,
 dataset, and benchmark resources.
 
 ## Installation
