@@ -81,17 +81,21 @@ The point-cloud records are organized by benchmark split:
 
 ```text
 HighwayScene/
+├── metadata/
+│   ├── ground_truth.yaml
+│   ├── manifest.json
+│   └── SHA256SUMS
 ├── train/*.pb
 ├── val/*.pb
-├── test/*.pb
-└── label/...
+└── test/*.pb
 ```
 
-The labels under `label/` belong to the background-subtraction benchmark and
-are consumed by the
+The benchmark ground-truth definitions are stored in
+`metadata/ground_truth.yaml` and consumed by the
 [`roadside-lidar-background-subtraction`](https://github.com/HighwayScene/roadside-lidar-background-subtraction)
-repository. They are separate from the optional `object_list` field in the
-Protobuf schema.
+repository. HighwayScene does not contain separate generated point-wise label
+files. The optional `object_list` field in the Protobuf schema is independent
+of these benchmark definitions.
 
 ## Record format
 
